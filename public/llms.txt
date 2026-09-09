@@ -1,0 +1,25 @@
+﻿# Fahad Rehmani — Senior Full-Stack Product Engineer & Architect
+> Portfolio: https://fahad-rehmani.dev
+
+## Summary
+Fahad Rehmani is a senior full-stack product engineer specializing in high-performance web applications, modern SaaS architectures, and conversion-optimized digital experiences.
+
+## Core Tech Stack
+- Next.js 15 (App Router, Server Components, Streaming SSR)
+- TypeScript (Strict Mode)
+- Tailwind CSS & Custom Design Systems
+- Framer Motion & Lenis Smooth Scroll
+- Node.js, PostgreSQL, Prisma, Drizzle, Redis, Edge Runtimes
+- Docker, CI/CD, Turbopack, AWS, Vercel
+
+## Key Offerings & Services
+- Full-Stack SaaS MVP Engineering
+- High-Ticket Landing Pages & Web Redesigns
+- Enterprise Design Systems & UI Component Libraries
+- Core Web Vitals & Frontend Performance Optimization
+
+## Contact & Booking
+- Strategy Calls: Direct Cal.com scheduling available via the portfolio
+- LinkedIn: https://www.linkedin.com/in/fahad-rehmani/
+- Email: fahad.rehmani.dev@gmail.com
+- Timezone: UTC+5 (PKT)
