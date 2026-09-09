@@ -28,7 +28,10 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fahadrehmani.com"),
-  title: "Fahad Rehmani — Fractional Engineering Leader & Principal Architect",
+  title: {
+    default: "Fahad Rehmani — Fractional Engineering Leader & Principal Architect",
+    template: "%s — Fahad Rehmani",
+  },
   description:
     "Fractional Tech Lead and Principal Next.js Architect with 4+ years partnering with funded startups to unblock engineering velocity, ship scalable web apps, and eliminate technical debt.",
   keywords: [
@@ -48,29 +51,44 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Fahad Rehmani", url: "https://fahadrehmani.com" }],
   creator: "Fahad Rehmani",
+  publisher: "Fahad Rehmani",
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://fahadrehmani.com",
     title: "Fahad Rehmani — Fractional Engineering Leader & Principal Architect",
     description:
-      "Partnering with funded startups to unblock velocity, scale Next.js architectures, and eliminate technical debt. 4+ years of proven leadership.",
+      "Fractional Tech Lead and Principal Next.js Architect with 4+ years partnering with funded startups to unblock engineering velocity, ship scalable web apps, and eliminate technical debt.",
     siteName: "Fahad Rehmani",
     images: [
       {
-        url: "/fahad-portrait.jpg",
+        url: "https://fahadrehmani.com/opengraph-image",
         width: 1200,
-        height: 1500,
-        alt: "Fahad Rehmani — Fractional Tech Lead & Principal Software Architect",
+        height: 630,
+        alt: "Fahad Rehmani — Fractional Engineering Leader & Principal Architect",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fahad Rehmani — Fractional Engineering Leader",
+    title: "Fahad Rehmani — Fractional Engineering Leader & Principal Architect",
     description:
-      "Partnering with funded startups to unblock velocity, scale Next.js architectures, and eliminate technical debt.",
-    images: ["/fahad-portrait.jpg"],
+      "Fractional Tech Lead and Principal Next.js Architect with 4+ years partnering with funded startups to unblock engineering velocity, ship scalable web apps, and eliminate technical debt.",
+    images: ["https://fahadrehmani.com/twitter-image"],
+    creator: "@fahadrehmani",
+    site: "@fahadrehmani",
   },
   alternates: {
     canonical: "https://fahadrehmani.com",

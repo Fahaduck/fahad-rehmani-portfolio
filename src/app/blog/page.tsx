@@ -18,17 +18,24 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Engineering Field Notes & Architectural Playbooks — Fahad Rehmani",
     description:
-      "20 in-depth architectural guides and fractional leadership blueprints by Fahad Rehmani.",
+      "20 in-depth architectural guides and fractional leadership blueprints by Fahad Rehmani. Written from 4+ years scaling web products.",
     url: "https://fahadrehmani.com/blog",
     siteName: "Fahad Rehmani",
     images: [
       {
-        url: "/fahad-portrait.jpg",
+        url: "https://fahadrehmani.com/opengraph-image",
         width: 1200,
-        height: 1500,
-        alt: "Fahad Rehmani — Architectural Playbooks",
+        height: 630,
+        alt: "Fahad Rehmani — Architectural Playbooks & Field Notes",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Engineering Field Notes & Playbooks — Fahad Rehmani",
+    description:
+      "20 in-depth architectural guides and fractional leadership blueprints.",
+    images: ["https://fahadrehmani.com/twitter-image"],
   },
   alternates: {
     canonical: "https://fahadrehmani.com/blog",
