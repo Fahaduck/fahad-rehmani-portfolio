@@ -4,7 +4,8 @@ export type BlogCategory =
   | "Next.js & React"
   | "Performance & Edge"
   | "Startup Playbooks"
-  | "Engineering Philosophy";
+  | "Engineering Philosophy"
+  | "AI Automation";
 
 export interface TableOfContentsItem {
   id: string;
