@@ -1,4 +1,14 @@
-import type {Metadata} from "next";
-export const metadata:Metadata={title:"Terms of Use",description:"Terms of Use for fahadrehmani.com and NexFlow.",alternates:{canonical:"https://fahadrehmani.com/terms"}};
-export default function Page(){return <div className="w-full bg-[#FAF7F2] text-[#0F1F3D]"><section className="mx-auto max-w-3xl px-6 pt-36 pb-20 sm:px-8 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-10 [&_p]:mt-4 [&_p]:leading-relaxed [&_p]:text-[#0F1F3D]/80">
-<h1 className="font-heading text-5xl font-bold tracking-tight">Terms of Use</h1><p>Last updated December 2026.</p><p>Content on this site is general information about automation and business systems. It is not professional advice for your specific situation.</p><h2>Free tools</h2><p>Calculators and generators produce estimates from your inputs. Check outputs before acting on them.</p><h2>Engagements</h2><p>Paid work starts only with written scope and price agreed by both sides. Nothing on this site is a binding quote.</p><h2>Contact</h2><p>Questions: fahad@fahadrehmani.com.</p></section></div>}
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Terms of Use", description: "Terms of Use for fahadrehmani.com and NexFlow.", alternates: { canonical: "https://fahadrehmani.com/terms" } };
+export default function Page() {
+  return <div className="prose-site mx-auto max-w-3xl px-5 py-16 sm:px-8">
+    <h1 className="text-5xl font-black tracking-[-0.04em]">Terms of Use</h1>
+    <p>Last updated December 2026. Content on this site is general information about automation and business systems. It is not professional advice for your specific situation.</p>
+    <h2>Free tools</h2>
+    <p>Calculators and generators produce estimates from your inputs. Check outputs before acting on them.</p>
+    <h2>Engagements</h2>
+    <p>Paid work starts only with written scope and price agreed by both sides. Nothing on this site is a binding quote.</p>
+    <h2>Contact</h2>
+    <p>Questions: fahad@fahadrehmani.com.</p>
+  </div>;
+}
