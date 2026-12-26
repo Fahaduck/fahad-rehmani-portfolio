@@ -1,50 +1,34 @@
 import { NextRequest, NextResponse } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
+import { saveLead } from "@/lib/posts-store";
+import { clean, clientIp, isEmail, logEvent, rateLimit, tooMany } from "@/lib/security";
 
-// Audit lead intake.
-// Dev: appends to data/leads.json in the repo (gitignored).
-// Production on Vercel: filesystem is ephemeral, so leads are only
-// logged. Before real traffic, wire a database (Vercel Postgres,
-// Supabase, Turso) or an email/webhook notification here.
+// Audit lead intake. Rate limited, validated, idempotent:
+// resubmitting with the same Idempotency-Key (or body key) stores once.
 export async function POST(req: NextRequest) {
+  const ip = clientIp(req);
+  const rl = rateLimit(`leads:${ip}`, 5, 10 * 60 * 1000);
+  if (!rl.ok) return tooMany(rl.retryAfter);
   let body: Record<string, unknown>;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ ok: false, error: "invalid json" }, { status: 400 });
+  try { body = await req.json(); } catch { return NextResponse.json({ ok: false, error: "invalid json" }, { status: 400 }); }
+  if (clean(body.company_url, 200)) return NextResponse.json({ ok: true }); // honeypot: silently drop bots
+  const name = clean(body.name, 120);
+  const email = clean(body.email, 254).toLowerCase();
+  const pain = clean(body.pain, 4000);
+  if (!name || !isEmail(email) || pain.length < 3) {
+    return NextResponse.json({ ok: false, error: "name, valid email and a short description are required" }, { status: 400 });
   }
-  const name = String(body.name || "").trim();
-  const email = String(body.email || "").trim();
-  const pain = String(body.pain || "").trim();
-  if (!name || !email.includes("@") || !pain) {
-    return NextResponse.json({ ok: false, error: "missing fields" }, { status: 400 });
-  }
+  const idempotencyKey = clean(req.headers.get("idempotency-key") || body.idempotencyKey, 128) || undefined;
   const lead = {
-    name,
-    business: String(body.business || "").trim(),
-    email,
-    website: String(body.website || "").trim(),
-    pain,
-    at: new Date().toISOString(),
-    source: "nexflow-audit-form",
+    name, business: clean(body.business, 160), email,
+    website: clean(body.website, 300), pain,
+    at: new Date().toISOString(), source: "nexflow-audit-form", idempotencyKey,
   };
-  if (process.env.NODE_ENV !== "production") {
-    try {
-      const dir = path.join(process.cwd(), "data");
-      await fs.mkdir(dir, { recursive: true });
-      const file = path.join(dir, "leads.json");
-      let existing: unknown[] = [];
-      try {
-        existing = JSON.parse(await fs.readFile(file, "utf8"));
-      } catch {}
-      existing.push(lead);
-      await fs.writeFile(file, JSON.stringify(existing, null, 2));
-    } catch (e) {
-      console.error("lead store failed", e);
-    }
-  } else {
-    console.log("NEW NEXFLOW LEAD", JSON.stringify(lead));
+  try {
+    const result = await saveLead(lead);
+    logEvent("info", "lead_received", { duplicate: result.duplicate });
+    return NextResponse.json({ ok: true, duplicate: result.duplicate });
+  } catch (e) {
+    logEvent("error", "lead_store_failed", { message: e instanceof Error ? e.message : "unknown" });
+    return NextResponse.json({ ok: false, error: "storage failed, email fahad@fahadrehmani.com instead" }, { status: 502 });
   }
-  return NextResponse.json({ ok: true });
 }
