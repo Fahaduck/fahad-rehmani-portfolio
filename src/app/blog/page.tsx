@@ -1,47 +1,22 @@
-import React from "react";
 import type { Metadata } from "next";
-import { BlogClient } from "@/components/pages/blog-client";
+import { getPublishedPosts } from "@/lib/posts-store";
+import { PageHead, AuditCta } from "@/components/site/chrome";
+import { BlogSearch } from "@/components/site/search-lists";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Engineering Field Notes & Architectural Playbooks — Fahad Rehmani",
-  description:
-    "20 in-depth architectural guides, Next.js 15 performance playbooks, and fractional leadership blueprints by Fahad Rehmani. Written from 4+ years scaling web products.",
-  keywords: [
-    "fractional tech lead",
-    "Next.js 15 App Router architecture",
-    "React 19 Server Components",
-    "reduce TTFB Next.js",
-    "fractional CTO vs agency",
-    "lean software architecture",
-    "Fahad Rehmani blog",
-  ],
-  openGraph: {
-    title: "Engineering Field Notes & Architectural Playbooks — Fahad Rehmani",
-    description:
-      "20 in-depth architectural guides and fractional leadership blueprints by Fahad Rehmani. Written from 4+ years scaling web products.",
-    url: "https://fahadrehmani.com/blog",
-    siteName: "Fahad Rehmani",
-    images: [
-      {
-        url: "https://fahadrehmani.com/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Fahad Rehmani — Architectural Playbooks & Field Notes",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Engineering Field Notes & Playbooks — Fahad Rehmani",
-    description:
-      "20 in-depth architectural guides and fractional leadership blueprints.",
-    images: ["https://fahadrehmani.com/twitter-image"],
-  },
-  alternates: {
-    canonical: "https://fahadrehmani.com/blog",
-  },
+  title: "Blog, systems for small business owners",
+  description: "Original articles on AI audits, lead handling, quotations, follow ups and reviews. Written by Fahad Rehmani, founder of NexFlow.",
+  alternates: { canonical: "https://fahadrehmani.com/blog" },
 };
 
-export default function BlogPage() {
-  return <BlogClient />;
+export default async function Page() {
+  const posts = await getPublishedPosts();
+  return <div className="pb-20">
+    <PageHead kicker="Blog" title={<>Find the leak.<br />Fix the system.</>} intro="Original articles for owners of service businesses. Worked examples are labelled as examples, claims carry sources or they do not run." />
+    <section className="px-5 pt-14 sm:px-12">
+      <BlogSearch posts={posts.map((p) => ({ slug: p.slug, title: p.title, category: p.category, publishedAt: p.publishedAt, readingTime: p.readingTime, excerpt: p.excerpt }))} />
+      <div className="mt-14"><AuditCta /></div>
+    </section>
+  </div>;
 }
