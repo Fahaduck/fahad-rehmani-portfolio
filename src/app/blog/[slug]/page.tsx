@@ -1,116 +1,72 @@
-import React from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { blogPosts } from "@/lib/data/blog-posts";
-import { BlogPostClient } from "@/components/pages/blog-post-client";
+import { getPublishedPosts } from "@/lib/posts-store";
+import { Markdown } from "@/components/site/markdown";
+import { AuditCta } from "@/components/site/chrome";
 
-interface PageProps {
-  params: Promise<{
-    slug: string;
-  }>;
+export const dynamic = "force-dynamic";
+
+async function find(slug: string) {
+  const posts = await getPublishedPosts();
+  return { post: posts.find((p) => p.slug === slug), posts };
 }
 
-export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
-    slug: post.slug,
-  }));
-}
-
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
-
-  if (!post) {
-    return {
-      title: "Article Not Found — Fahad Rehmani",
-    };
-  }
-
-  const url = `https://fahadrehmani.com/blog/${post.slug}`;
-
+  const { post } = await find(slug);
+  if (!post) return { title: "Article not found" };
   return {
-    title: `${post.title} — Fahad Rehmani`,
-    description: post.excerpt,
-    keywords: [...post.targetKeywords, ...post.tags, "Fahad Rehmani"],
-    authors: [{ name: post.author.name, url: "https://fahadrehmani.com" }],
-    openGraph: {
-      title: `${post.title} — Fahad Rehmani`,
-      description: post.excerpt,
-      url,
-      type: "article",
-      publishedTime: "2026-01-01T00:00:00Z",
-      authors: [post.author.name],
-      images: [
-        {
-          url: post.image,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
-      images: [post.image],
-    },
-    alternates: {
-      canonical: url,
-    },
+    title: post.title, description: post.excerpt,
+    keywords: [...post.targetKeywords, ...post.tags],
+    authors: [{ name: post.author.name, url: "https://fahadrehmani.com/about" }],
+    alternates: { canonical: `https://fahadrehmani.com/blog/${post.slug}` },
+    openGraph: { title: post.title, description: post.excerpt, url: `https://fahadrehmani.com/blog/${post.slug}`, type: "article", authors: [post.author.name] },
   };
 }
 
-export default async function BlogPostPage({ params }: PageProps) {
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
-
-  if (!post) {
-    notFound();
-  }
-
-  const relatedPosts = blogPosts
-    .filter((p) => p.slug !== post.slug && (p.category === post.category || p.featured))
-    .slice(0, 3);
-
+  const { post, posts } = await find(slug);
+  if (!post) notFound();
+  const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: "2026-01-15T08:00:00+00:00",
-    dateModified: "2026-03-01T08:00:00+00:00",
-    author: {
-      "@type": "Person",
-      name: post.author.name,
-      jobTitle: post.author.role,
-      url: "https://fahadrehmani.com",
-      image: "https://fahadrehmani.com/fahad-portrait.jpg",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Fahad Rehmani Fractional Engineering Studio",
-      url: "https://fahadrehmani.com",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://fahadrehmani.com/icon.svg",
-      },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `https://fahadrehmani.com/blog/${post.slug}`,
-    },
-    image: `https://fahadrehmani.com${post.image}`,
-    keywords: post.targetKeywords.join(", "),
+    "@context": "https://schema.org", "@type": "BlogPosting",
+    headline: post.title, description: post.excerpt,
+    author: { "@type": "Person", name: post.author.name, jobTitle: post.author.role, url: "https://fahadrehmani.com/about" },
+    publisher: { "@type": "Organization", name: "NexFlow", url: "https://nexflow.fahadrehmani.com/" },
+    mainEntityOfPage: `https://fahadrehmani.com/blog/${post.slug}`,
   };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <BlogPostClient post={post} relatedPosts={relatedPosts} />
-    </>
-  );
+  return <div className="pb-20">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <header className="px-5 pt-14 sm:px-12 sm:pt-20">
+      <p className="font-mono text-xs uppercase tracking-[0.16em]"><b className="text-orange">{post.category}</b> / {post.publishedAt} / {post.readingTime}</p>
+      <h1 className="mt-5 max-w-5xl text-[40px] font-black leading-[0.98] tracking-[-0.045em] sm:text-[64px]">{post.title}</h1>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#33322f] sm:text-xl">{post.subtitle}</p>
+      <div className="mt-8 flex items-center gap-4 border-t-2 border-ink pt-6">
+        <Image src="/fahad-portrait.jpg" alt="Fahad Rehmani" width={56} height={56} loading="lazy" sizes="(max-width: 768px) 100vw, 50vw" className="h-14 w-14 object-cover object-[center_20%]" />
+        <div>
+          <p className="font-extrabold">Fahad Rehmani</p>
+          <p className="text-sm text-mut">{post.author.role}</p>
+        </div>
+      </div>
+    </header>
+    <article className="max-w-3xl px-5 pt-6 sm:px-12">
+      <Markdown content={post.content} />
+      <div className="mt-14 border-2 border-ink bg-white p-7">
+        <h2 className="text-2xl font-black tracking-[-0.02em]">{post.callout.title}</h2>
+        <p className="mt-2 leading-relaxed text-mut">{post.callout.text}</p>
+        <div className="mt-6"><AuditCta /></div>
+      </div>
+      {related.length > 0 && <>
+        <h2 className="mb-2 mt-14 text-3xl font-black tracking-[-0.03em]">Keep reading</h2>
+        {related.map((p) => (
+          <Link key={p.slug} href={`/blog/${p.slug}`} className="flex justify-between gap-4 border-t border-line py-5 text-lg font-bold hover:text-orange">
+            <span>{p.title}</span><span>→</span>
+          </Link>
+        ))}
+      </>}
+    </article>
+  </div>;
 }
