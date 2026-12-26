@@ -1,11 +1,12 @@
 export type BlogCategory =
   | "All"
-  | "Fractional Leadership"
-  | "Next.js & React"
-  | "Performance & Edge"
-  | "Startup Playbooks"
-  | "Engineering Philosophy"
-  | "AI Automation";
+  | "AI Automation"
+  | "AI Audit"
+  | "Lead Handling"
+  | "Quotations and Jobs"
+  | "Follow Ups"
+  | "Reviews"
+  | "Systems for Trades";
 
 export interface TableOfContentsItem {
   id: string;
@@ -39,5 +40,6 @@ export interface BlogPost {
     text: string;
     ctaText: string;
   };
-  content: string; // Markdown / semantic HTML content
+  content: string;
+  status?: "draft" | "published";
 }
