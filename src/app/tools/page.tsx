@@ -1,6 +1,14 @@
-import type {Metadata} from "next";
-export const metadata:Metadata={title:"Free Tools for Small Business Owners",description:"Calculators and generators for missed leads, quote follow ups, audit checklists and review replies. Free, no login.",alternates:{canonical:"https://fahadrehmani.com/tools"}};
-export default function Page(){return <div className="w-full bg-[#FAF7F2] text-[#0F1F3D]"><section className="mx-auto max-w-6xl px-6 pt-36 pb-20 sm:px-8">
-<h1 className="font-heading text-5xl font-bold tracking-tight sm:text-6xl">Free tools</h1>
-<p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#0F1F3D]/75">Small tools for the leaks we find in audits. Each one runs in your browser, asks for no login, and takes a minute.</p>
-<div className="mt-12 border-t-2 border-[#0F1F3D]"><a href="/tools/missed-lead-cost-calculator" className="grid gap-2 border-b border-[#0F1F3D]/20 py-6 hover:bg-white sm:grid-cols-[320px_1fr] sm:gap-8"><span className="font-heading text-xl font-bold">Missed Lead Cost Calculator</span><span className="leading-relaxed text-[#0F1F3D]/75">Put in your missed calls, job value and close rate. See what unanswered leads cost per month and per year.</span></a><a href="/tools/quote-follow-up-generator" className="grid gap-2 border-b border-[#0F1F3D]/20 py-6 hover:bg-white sm:grid-cols-[320px_1fr] sm:gap-8"><span className="font-heading text-xl font-bold">Quote Follow Up Generator</span><span className="leading-relaxed text-[#0F1F3D]/75">Three follow up messages for quotes that went quiet, spaced over ten days. Free, no login.</span></a><a href="/tools/ai-audit-checklist" className="grid gap-2 border-b border-[#0F1F3D]/20 py-6 hover:bg-white sm:grid-cols-[320px_1fr] sm:gap-8"><span className="font-heading text-xl font-bold">AI Audit Checklist for Small Business</span><span className="leading-relaxed text-[#0F1F3D]/75">Tick the leaks in your business and see whether automation would pay for itself.</span></a><a href="/tools/review-reply-generator" className="grid gap-2 border-b border-[#0F1F3D]/20 py-6 hover:bg-white sm:grid-cols-[320px_1fr] sm:gap-8"><span className="font-heading text-xl font-bold">Review Reply Generator</span><span className="leading-relaxed text-[#0F1F3D]/75">Paste a customer review, get reply drafts in your tone. Free, runs in your browser.</span></a></div></section></div>}
+import type { Metadata } from "next";
+import { tools } from "@/lib/site";
+import { PageHead, AuditCta } from "@/components/site/chrome";
+import { ToolsSearch } from "@/components/site/search-lists";
+export const metadata: Metadata = { title: "Free tools for small business owners", description: "Fourteen calculators, trackers and generators for leads, quotes, invoices, contracts, appointments, onboarding, ads and compliance. Free, no login, runs in your browser.", alternates: { canonical: "https://fahadrehmani.com/tools" } };
+export default function Page() {
+  return <div className="pb-20">
+    <PageHead kicker="Free tools" title={<>Free tools.<br />Use them now.</>} intro="Small tools for the leaks we find in audits. Each one runs in your browser, asks for no login, and takes a minute." />
+    <section className="px-5 pt-14 sm:px-12">
+      <ToolsSearch tools={tools} />
+      <div className="mt-14"><AuditCta /></div>
+    </section>
+  </div>;
+}
