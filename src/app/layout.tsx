@@ -6,6 +6,7 @@ import { ModalProvider } from "@/lib/modal-context";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { BookingModal } from "@/components/ui/booking-modal";
+import { ChromeGate } from "@/components/layout/chrome-gate";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -29,11 +30,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://fahadrehmani.com"),
   title: {
-    default: "Fahad Rehmani — Fractional Engineering Leader & Principal Architect",
+    default: "Fahad Rehmani, web developer and AI automation builder",
     template: "%s — Fahad Rehmani",
   },
   description:
-    "Fractional Tech Lead and Principal Next.js Architect with 4+ years partnering with funded startups to unblock engineering velocity, ship scalable web apps, and eliminate technical debt.",
+    "Web developer and AI automation builder with three years in the field. Founder of NexFlow, auditing small businesses and building the systems their pain points need.",
   keywords: [
     "Fahad Rehmani",
     "Fractional Tech Lead",
@@ -68,24 +69,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://fahadrehmani.com",
-    title: "Fahad Rehmani — Fractional Engineering Leader & Principal Architect",
+    title: "Fahad Rehmani, web developer and AI automation builder",
     description:
-      "Fractional Tech Lead and Principal Next.js Architect with 4+ years partnering with funded startups to unblock engineering velocity, ship scalable web apps, and eliminate technical debt.",
+      "Web developer and AI automation builder with three years in the field. Founder of NexFlow, auditing small businesses and building the systems their pain points need.",
     siteName: "Fahad Rehmani",
     images: [
       {
         url: "https://fahadrehmani.com/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Fahad Rehmani — Fractional Engineering Leader & Principal Architect",
+        alt: "Fahad Rehmani, web developer and AI automation builder",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fahad Rehmani — Fractional Engineering Leader & Principal Architect",
+    title: "Fahad Rehmani, web developer and AI automation builder",
     description:
-      "Fractional Tech Lead and Principal Next.js Architect with 4+ years partnering with funded startups to unblock engineering velocity, ship scalable web apps, and eliminate technical debt.",
+      "Web developer and AI automation builder with three years in the field. Founder of NexFlow, auditing small businesses and building the systems their pain points need.",
     images: ["https://fahadrehmani.com/twitter-image"],
     creator: "@fahadrehmani",
     site: "@fahadrehmani",
@@ -171,11 +172,11 @@ export default function RootLayout({
         <ModalProvider>
           <SmoothScroll />
           <div className="relative z-10 flex min-h-screen flex-col bg-[#000000]">
-            <Navbar />
+            <ChromeGate><Navbar /></ChromeGate>
             <main className="flex-1">{children}</main>
-            <Footer />
+            <ChromeGate><Footer /></ChromeGate>
           </div>
-          <BookingModal />
+          <ChromeGate><BookingModal /></ChromeGate>
         </ModalProvider>
       </body>
     </html>
