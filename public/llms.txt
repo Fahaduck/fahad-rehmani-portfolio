@@ -1,7 +1,8 @@
 # Fahad Rehmani and NexFlow
-> https://fahadrehmani.com and https://nexflow.fahadrehmani.com
-Fahad Rehmani is a web developer and AI automation builder with three years in the field, based in Pakistan, founder of NexFlow.
-NexFlow are AI consultants: audit a small business first, find the pain point costing the most, then build the automation or custom system that fits. Free audit, paid pilot, complete system.
-Proof: live client work, a CRM and dashboard built for a logistics company, personal automation systems.
-Free tools: /tools/missed-lead-cost-calculator, /tools/quote-follow-up-generator, /tools/ai-audit-checklist, /tools/review-reply-generator.
-Blog: /blog. Contact: fahad@fahadrehmani.com. Booking: https://cal.com/fahad-rehmani-6dcwr8/intro-call
+Fahad Rehmani is a web developer and AI automation builder with three years in the field, based in Bahawalpur, Pakistan, working worldwide. He founded NexFlow, an AI consulting practice for owner run service businesses.
+NexFlow audits a business first, finds where work leaks (missed enquiries, quiet quotes, jobs run from memory), then builds the system that fits: lead handling, quote follow up, CRM and dashboards, websites, quotation to job assignment, custom software. Offer: free audit, paid pilot, complete system. Price scoped after audit.
+Proof: CRM and dashboard built for a logistics company, live client work delivered in phases, labelled demo systems, fourteen free browser tools.
+Contact: fahad@fahadrehmani.com. Book: https://cal.com/fahad-rehmani-6dcwr8/intro-call
+Pages: /work /about /blog /tools /contact /nexflow /audit /systems /faq
+Tools: /tools/missed-lead-cost-calculator /tools/quote-follow-up-generator /tools/ai-audit-checklist /tools/review-reply-generator /tools/invoice-maker /tools/hourly-rate-calculator /tools/review-qr-link-maker /tools/overdue-invoice-reminder /tools/contract-renewal-tracker /tools/no-show-reduction-planner /tools/client-onboarding-portal-builder /tools/invoice-chasing-autopilot /tools/ad-spend-roi-tracker /tools/compliance-audit-checklist
+Articles: /blog/ai-audit-for-small-business /blog/missed-leads-follow-up-system /blog/quotation-to-job-assignment-automation
